@@ -11,7 +11,8 @@ const validator = {
     validateRequired: (fields) => {
         const missing = [];
         for (const [key, value] of Object.entries(fields)) {
-            if (!value || value.trim() === '') {
+            if (value === undefined || value === null || value === '' ||
+                (typeof value === 'string' && value.trim() === '')) {
                 missing.push(key);
             }
         }

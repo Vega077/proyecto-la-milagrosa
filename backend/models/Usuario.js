@@ -85,6 +85,30 @@ class Usuario {
         return rows;
     }
 
+    /**
+     * Filtra usuarios por texto libre (LIKE en nombre/apellidos/correo) y/o rol exacto.
+     * Ambos filtros se combinan con AND; sin parámetros equivale a findAll().
+     */
+    static async search({ q, rol } = {}) {
+        const conditions = [];
+        const params = [];
+        if (q) {
+            conditions.push('(nombre LIKE ? OR apellidos LIKE ? OR correo LIKE ?)');
+            const like = `%${q}%`;
+            params.push(like, like, like);
+        }
+        if (rol) {
+            conditions.push('rol = ?');
+            params.push(rol);
+        }
+        const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+        const [rows] = await pool.query(
+            `SELECT id, nombre, apellidos, correo, rol, telefono, edad, foto_perfil, created_at FROM usuarios ${where} ORDER BY id DESC`,
+            params
+        );
+        return rows;
+    }
+
     static async findById(id) {
         const [rows] = await pool.query(
             'SELECT id, nombre, apellidos, correo, rol, telefono, edad, foto_perfil, created_at FROM usuarios WHERE id = ?',

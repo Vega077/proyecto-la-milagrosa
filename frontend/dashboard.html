@@ -174,8 +174,19 @@
             <div class="section-toolbar">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchUsuarios" placeholder="Buscar usuario..." oninput="filterTable('tableUsuarios', this.value)">
+                    <input type="text" id="searchUsuarios" placeholder="Buscar usuario..." oninput="onUsuarioSearch()">
                 </div>
+                <select class="form-select" id="filterRolUsuarios" onchange="onUsuarioSearch()" style="width:auto;min-width:140px;">
+                    <option value="">Todos los roles</option>
+                    <option value="superadmin">Superadmin</option>
+                    <option value="administrador">Administrador</option>
+                    <option value="mesero">Mesero</option>
+                    <option value="cajero">Cajero</option>
+                    <option value="armador">Armador</option>
+                    <option value="carnes">Carnes</option>
+                    <option value="papas">Papas</option>
+                    <option value="cliente">Cliente</option>
+                </select>
                 <button class="btn btn-primary" onclick="openCreateUsuario()">
                     <i class="fas fa-plus"></i> Nuevo Usuario
                 </button>

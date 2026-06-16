@@ -113,6 +113,25 @@ class Inventario {
         return result.insertId;
     }
 
+    /**
+     * Devuelve materias primas cuyo stock actual (entradas − salidas) es menor a su stock_minimo,
+     * ordenadas de menor a mayor stock_actual. El parámetro threshold se ignora; se usa stock_minimo de cada fila.
+     */
+    static async getLowStock(threshold) {
+        const [rows] = await pool.query(`
+            SELECT mp.id, mp.nombre, mp.unidad, mp.stock_minimo,
+                   COALESCE(SUM(CASE WHEN i.movimiento = 'entrada' THEN i.cantidad
+                                     WHEN i.movimiento = 'salida'  THEN -i.cantidad
+                                     ELSE 0 END), 0) AS stock_actual
+            FROM materias_primas mp
+            LEFT JOIN inventario i ON i.materia_prima_id = mp.id
+            GROUP BY mp.id, mp.nombre, mp.unidad, mp.stock_minimo
+            HAVING stock_actual < mp.stock_minimo
+            ORDER BY stock_actual ASC
+        `);
+        return rows;
+    }
+
     static async getByProducto(producto_id) {
         const [rows] = await pool.query('SELECT * FROM inventario WHERE producto_id = ? ORDER BY fecha DESC', [producto_id]);
         return rows;

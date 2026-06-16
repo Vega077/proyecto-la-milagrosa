@@ -219,7 +219,7 @@ let chartProductos = null;
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-    setTheme(localStorage.getItem('theme') || 'dark');
+    setTheme('dark');
     checkAuth();
     initSidebar();
     initNavigation();
@@ -436,9 +436,24 @@ function renderRecentPedidos(pedidos) {
 // ============================================================
 // USUARIOS
 // ============================================================
-async function loadUsuarios() {
+let _usuariosDebounceTimer = null;
+
+function onUsuarioSearch() {
+    clearTimeout(_usuariosDebounceTimer);
+    _usuariosDebounceTimer = setTimeout(() => {
+        const q   = (document.getElementById('searchUsuarios')?.value || '').trim();
+        const rol = document.getElementById('filterRolUsuarios')?.value || '';
+        loadUsuarios(q, rol);
+    }, 300);
+}
+
+async function loadUsuarios(q = '', rol = '') {
     try {
-        const res = await fetch('/api/usuarios');
+        const params = new URLSearchParams();
+        if (q)   params.append('q', q);
+        if (rol) params.append('rol', rol);
+        const qs = params.toString();
+        const res = await fetch('/api/usuarios' + (qs ? '?' + qs : ''));
         const data = await res.json();
         const tbody = document.getElementById('bodyUsuarios');
         if (!data.length) {
@@ -4209,13 +4224,21 @@ function setA11ySaturation(value) {
 }
 function resetA11y() {
     a11ySettings = { ...A11Y_DEFAULTS }; saveA11y(); applyA11y(); syncA11yUI();
+    setTheme('dark');
     showToast('Configuración de accesibilidad restablecida');
 }
 
+let _currentTheme = 'dark';
+
+/**
+ * Aplica el tema visual (dark/light) al documento y lo persiste en la variable de módulo _currentTheme.
+ * Agrega la clase light-theme a body cuando el tema es claro.
+ */
 function setTheme(theme) {
+    _currentTheme = theme;
     document.body.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    document.body.classList.toggle('light-theme', theme === 'light');
 
     const icon    = document.getElementById('themeToggleIcon');
     const optDark  = document.getElementById('optDark');

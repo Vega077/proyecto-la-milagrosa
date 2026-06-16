@@ -5,7 +5,8 @@ const validator = require('../middlewares/validator');
 const usuarioController = {
     getAll: async (req, res) => {
         try {
-            const usuarios = await Usuario.findAll();
+            const { q, rol } = req.query;
+            const usuarios = (q || rol) ? await Usuario.search({ q, rol }) : await Usuario.findAll();
             res.json(usuarios);
         } catch (error) {
             console.error('Error al obtener usuarios:', error);

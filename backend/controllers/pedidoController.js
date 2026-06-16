@@ -152,6 +152,10 @@ const pedidoController = {
         }
     },
 
+    /**
+     * Actualiza los datos de un pedido existente.
+     * Bloquea con 400 si la mesa destino está en mantenimiento.
+     */
     update: async (req, res) => {
         try {
             const { id } = req.params;
@@ -169,6 +173,13 @@ const pedidoController = {
 
             const MESA_UBI_UPD = ['sala1', 'sala2', 'terraza'];
             const mesaFinalUpd = MESA_UBI_UPD.includes(ubicacion) ? (parseInt(mesa_numero) || null) : null;
+
+            if (mesaFinalUpd) {
+                const estadoMesa = await require('./mesasController').getEstadoManualByNumero(mesaFinalUpd);
+                if (estadoMesa === 'mantenimiento') {
+                    return res.status(400).json({ error: `La mesa ${mesaFinalUpd} está en mantenimiento y no puede recibir pedidos.` });
+                }
+            }
 
             const actualizado = await Pedido.update(id, {
                 cliente, estado, observaciones, ubicacion,
