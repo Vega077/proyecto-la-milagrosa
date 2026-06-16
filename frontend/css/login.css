@@ -1,0 +1,213 @@
+/* ============================================
+   La Milagrosa - Estilos Login
+   ============================================ */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 159, 0, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 0% 100%, rgba(196, 30, 58, 0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 80%, rgba(245, 159, 0, 0.05) 0%, transparent 40%),
+        linear-gradient(160deg, #0c0a08 0%, #1c1710 100%);
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--color-black-light);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 159, 0, 0.08);
+    border: 1px solid rgba(245, 159, 0, 0.2);
+    border-top: 3px solid var(--color-gold);
+    animation: fadeIn 0.6s ease;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-logo {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-logo-img {
+    width: 148px;
+    height: 148px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-gold);
+    box-shadow: 0 0 28px rgba(245, 159, 0, 0.45), 0 0 56px rgba(245, 159, 0, 0.15);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.login-logo-img:hover {
+    box-shadow: 0 0 40px rgba(245, 159, 0, 0.65), 0 0 80px rgba(245, 159, 0, 0.25);
+    transform: scale(1.03);
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.login-input-group {
+    position: relative;
+}
+
+.login-input-group i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-gold);
+    font-size: 18px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    background: var(--color-black);
+    border: 2px solid var(--color-black-medium);
+    border-radius: 10px;
+    color: var(--color-white);
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 4px rgba(245, 159, 0, 0.1);
+}
+
+.login-input::placeholder {
+    color: var(--color-gray);
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+    border: none;
+    border-radius: 10px;
+    color: var(--color-black);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(245, 159, 0, 0.3);
+}
+
+.login-button:hover {
+    background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 159, 0, 0.4);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-black-medium);
+}
+
+.login-footer p {
+    color: var(--color-gray);
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: var(--color-gold);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.login-footer a:hover {
+    color: var(--color-gold-light);
+}
+
+.login-error {
+    background: rgba(196, 30, 58, 0.1);
+    border: 1px solid var(--color-red);
+    color: var(--color-red-light);
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.login-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.login-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-black);
+    border-top-color: var(--color-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 24px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .login-logo-img {
+        width: 120px;
+        height: 120px;
+    }
+}

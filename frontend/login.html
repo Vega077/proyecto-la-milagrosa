@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - La Milagrosa</title>
+    <link rel="icon" type="image/jpeg" href="img/Logo_La_Milagrosa.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="img/Logo_La_Milagrosa.jpg" alt="La Milagrosa" class="login-logo-img">
+                </div>
+                <h1 class="login-title">La Milagrosa</h1>
+                <p class="login-subtitle">Sistema de Gestión</p>
+            </div>
+
+            <!-- Formulario de inicio de sesión -->
+            <form class="login-form" id="loginForm" autocomplete="off">
+                <div id="errorContainer"></div>
+
+                <div class="login-input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="login-input" id="correo"
+                        placeholder="Correo electrónico" required autocomplete="off">
+                </div>
+
+                <div class="login-input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" class="login-input" id="contraseña"
+                        placeholder="Contraseña" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="login-button" id="loginButton">
+                    <span class="button-text">Iniciar Sesión</span>
+                </button>
+
+                <div style="text-align:center;margin-top:14px;">
+                    <a href="#" id="forgotLink" onclick="toggleForgot(true);return false;"
+                       style="color:var(--color-gold);font-size:13px;text-decoration:none;opacity:0.85;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+            </form>
+
+            <!-- Panel de recuperación de contraseña -->
+            <div id="forgotPanel" style="display:none;">
+                <div id="forgotContainer"></div>
+
+                <p style="color:var(--color-gray);font-size:13px;margin-bottom:16px;">
+                    Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.
+                </p>
+
+                <div class="login-input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="login-input" id="forgotCorreo"
+                        placeholder="Correo electrónico" autocomplete="off">
+                </div>
+
+                <button class="login-button" id="forgotBtn" onclick="sendForgot()">
+                    <span class="button-text">Enviar enlace</span>
+                </button>
+
+                <div style="text-align:center;margin-top:14px;">
+                    <a href="#" onclick="toggleForgot(false);return false;"
+                       style="color:var(--color-gray);font-size:13px;text-decoration:none;">
+                        ← Volver al inicio de sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

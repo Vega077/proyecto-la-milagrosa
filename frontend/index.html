@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Milagrosa - Restaurante</title>
+    <link rel="icon" type="image/jpeg" href="img/Logo_La_Milagrosa.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(245, 159, 0, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 0% 100%, rgba(196, 30, 58, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 80%, rgba(245, 159, 0, 0.06) 0%, transparent 45%),
+                linear-gradient(160deg, #0c0a08 0%, #1c1710 100%);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero-logo {
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-logo-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--color-gold);
+            box-shadow: 0 0 40px rgba(245, 159, 0, 0.5), 0 0 80px rgba(245, 159, 0, 0.18);
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+        }
+
+        .hero-logo-img:hover {
+            box-shadow: 0 0 60px rgba(245, 159, 0, 0.7), 0 0 120px rgba(245, 159, 0, 0.3);
+            transform: scale(1.04);
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--color-gray);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            color: var(--color-black);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 10px;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(245, 159, 0, 0.35);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(245, 159, 0, 0.55);
+        }
+        
+        .hero-location {
+            margin-top: 40px;
+            color: var(--color-gray);
+            font-size: 16px;
+        }
+        
+        .hero-location i {
+            color: var(--color-gold);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="img/Logo_La_Milagrosa.jpg" alt="La Milagrosa" class="hero-logo-img">
+            </div>
+            <h1 class="hero-title">La Milagrosa</h1>
+            <p class="hero-subtitle">Comida Rápida Premium - Ocaña, Norte de Santander</p>
+            <a href="/login" class="hero-cta">
+                <i class="fas fa-sign-in-alt"></i> Ingresar al Sistema
+            </a>
+            <p class="hero-location">
+                <i class="fas fa-map-marker-alt"></i> Ocaña, Norte de Santander, Colombia
+            </p>
+        </div>
+    </div>
+</body>
+</html>

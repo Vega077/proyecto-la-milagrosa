@@ -1,0 +1,457 @@
+/* ============================================
+   La Milagrosa - Estilos Globales
+   Colores: Negro, Dorado, Rojo
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Backgrounds — warm dark tones inspired by the fiery logo */
+    --color-black: #0c0a08;
+    --color-black-light: #1c1710;
+    --color-black-medium: #2e2418;
+    /* Pista vacía de los sliders (cambia con el tema) */
+    --slider-track: #3a2e1e;
+
+    /* Brand accent — warm amber matching the logo's neon glow */
+    --color-gold: #f59f00;
+    --color-gold-light: #ffbb33;
+    --color-gold-dark: #c97e00;
+
+    /* Destructive / alert */
+    --color-red: #c41e3a;
+    --color-red-light: #e84545;
+    --color-red-dark: #8b0000;
+
+    /* Text */
+    --color-white: #ffffff;
+    --color-gray: #9a8c7a;
+    --color-gray-light: #d4c8b5;
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px rgba(245, 159, 0, 0.12);
+    --shadow-hover: 0 8px 32px rgba(245, 159, 0, 0.28);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    line-height: var(--a11y-lh, 1.6);
+    letter-spacing: var(--a11y-ls, normal);
+}
+
+/* ============================================
+   Utilidades
+   ============================================ */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+    color: var(--color-black);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(245, 159, 0, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--color-red), var(--color-red-dark));
+    color: var(--color-white);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, var(--color-red-light), var(--color-red));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+}
+
+.btn-secondary {
+    background: var(--color-black-medium);
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+}
+
+.btn-secondary:hover {
+    background: var(--color-gold);
+    color: var(--color-black);
+}
+
+.card {
+    background: var(--color-black-light);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    border: 1px solid rgba(245, 159, 0, 0.1);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+    border-color: rgba(245, 159, 0, 0.3);
+}
+
+/* ============================================
+   Formularios
+   ============================================ */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-gold);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--color-black-medium);
+    border: 2px solid var(--color-black-medium);
+    border-radius: 8px;
+    color: var(--color-white);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(245, 159, 0, 0.1);
+}
+
+.form-input::placeholder {
+    color: var(--color-gray);
+}
+
+.form-select {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--color-black-medium);
+    border: 2px solid var(--color-black-medium);
+    border-radius: 8px;
+    color: var(--color-white);
+    font-size: 1rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(245, 159, 0, 0.1);
+}
+
+.form-select option {
+    background: var(--color-black-light);
+    color: var(--color-white);
+}
+
+/* ============================================
+   Alertas
+   ============================================ */
+
+.alert {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4caf50;
+    color: #4caf50;
+}
+
+.alert-error {
+    background: rgba(196, 30, 58, 0.1);
+    border: 1px solid var(--color-red);
+    color: var(--color-red-light);
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid #ffc107;
+    color: #ffc107;
+}
+
+/* ============================================
+   Tablas
+   ============================================ */
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--color-black-light);
+    box-shadow: var(--shadow-card);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-black-medium);
+}
+
+.table th {
+    background: var(--color-black-medium);
+    color: var(--color-gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.table tr:hover {
+    background: rgba(245, 159, 0, 0.05);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   Animaciones
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease forwards;
+}
+
+/* ============================================
+   Scrollbars personalizados
+   Se adaptan automáticamente a cualquier tema
+   porque usan variables CSS
+   ============================================ */
+
+/* Firefox */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray) var(--color-black-medium);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-black-medium);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-gray);
+    border-radius: 4px;
+    border: 2px solid var(--color-black-medium);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+    border-color: var(--color-black-medium);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--color-black-medium);
+}
+
+/* ============================================
+   Modo Claro
+   ============================================ */
+
+body {
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[data-theme="light"] {
+    --color-black: #f0ebe0;
+    --color-black-light: #ffffff;
+    --color-black-medium: #e6e0d4;
+    --color-gold: #9a7c0a;
+    --color-gold-light: #b8960c;
+    --color-gold-dark: #7a6208;
+    --color-white: #1e1a14;
+    --color-gray: #7a7260;
+    --color-gray-light: #4a4535;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.07);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.13);
+    --slider-track: #cdc5b4;
+}
+
+.pulse {
+    animation: pulse 2s ease infinite;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.875rem;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .table th,
+    .table td {
+        padding: 12px 8px;
+        font-size: 0.875rem;
+    }
+}
+
+/* ============================================
+   Accesibilidad – Overrides globales
+   ============================================ */
+
+/* Alto contraste (modo oscuro) */
+body[data-contrast="high"] {
+    --color-black: #000000;
+    --color-black-light: #111111;
+    --color-black-medium: #1c1c1c;
+    --color-white: #ffffff;
+    --color-gold: #ffe000;
+    --color-gold-light: #ffe84d;
+    --color-gold-dark: #ccb200;
+    --color-gray: #c0c0c0;
+    --color-gray-light: #e8e8e8;
+    --slider-track: #333333;
+}
+
+/* Alto contraste (modo claro) */
+body[data-theme="light"][data-contrast="high"] {
+    --color-black: #ffffff;
+    --color-black-light: #f5f5f5;
+    --color-black-medium: #d8d8d8;
+    --color-white: #000000;
+    --color-gold: #7a5200;
+    --color-gold-light: #8b6314;
+    --color-gold-dark: #5c3d00;
+    --color-gray: #333333;
+    --color-gray-light: #111111;
+    --slider-track: #b0a090;
+}
+
+/* Modo dislexia – fuente más legible */
+body[data-dyslexia="on"],
+body[data-dyslexia="on"] * {
+    font-family: Verdana, Arial, sans-serif !important;
+    word-spacing: 0.12em;
+}
+
+/* Alineación de texto — cubre todos los elementos textuales */
+body[data-align="center"] p,
+body[data-align="center"] label,
+body[data-align="center"] h1,
+body[data-align="center"] h2,
+body[data-align="center"] h3,
+body[data-align="center"] span:not(.badge):not(.a11y-range-val),
+body[data-align="center"] td,
+body[data-align="center"] th,
+body[data-align="center"] .stat-label,
+body[data-align="center"] .stat-value,
+body[data-align="center"] .stat-change,
+body[data-align="center"] .section-title,
+body[data-align="center"] .page-title,
+body[data-align="center"] .page-subtitle,
+body[data-align="center"] .sidebar-title,
+body[data-align="center"] .sidebar-subtitle,
+body[data-align="center"] .detail-value,
+body[data-align="center"] .detail-label,
+body[data-align="center"] .info-value,
+body[data-align="center"] .info-label,
+body[data-align="center"] .form-label,
+body[data-align="center"] .user-name,
+body[data-align="center"] .user-role,
+body[data-align="center"] .product-name,
+body[data-align="center"] .product-desc,
+body[data-align="center"] .a11y-control-label,
+body[data-align="center"] .a11y-control-desc { text-align: center; }
+
+body[data-align="justify"] td,
+body[data-align="justify"] th,
+body[data-align="justify"] p,
+body[data-align="justify"] label,
+body[data-align="justify"] .detail-value,
+body[data-align="justify"] .info-value,
+body[data-align="justify"] .product-desc,
+body[data-align="justify"] .a11y-control-desc { text-align: justify; }

@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - La Milagrosa</title>
+    <link rel="icon" type="image/jpeg" href="img/Logo_La_Milagrosa.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="dark">
+<div class="dashboard-container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="img/Logo_La_Milagrosa.jpg" alt="La Milagrosa" class="sidebar-logo-img">
+            </div>
+            <h1 class="sidebar-title">La Milagrosa</h1>
+            <p class="sidebar-subtitle">Sistema de Gestión</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-nav-item active" data-section="inicio">
+                <i class="fas fa-chart-line"></i> Inicio
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="usuarios">
+                <i class="fas fa-users"></i> Usuarios
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="productos">
+                <i class="fas fa-hamburger"></i> Productos
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="inventario">
+                <i class="fas fa-boxes"></i> Inventario
+            </a>
+            <a href="#" class="sidebar-nav-item admin-only" data-section="proveedores">
+                <i class="fas fa-truck"></i> Proveedores
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="pedidos">
+                <i class="fas fa-receipt"></i> Pedidos
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="cocina">
+                <i class="fas fa-fire-alt"></i> Cocina
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="mesas">
+                <i class="fas fa-chair"></i> Mesas
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="ventas">
+                <i class="fas fa-cash-register"></i> Ventas
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="facturacion">
+                <i class="fas fa-file-invoice-dollar"></i> Facturación
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="estadisticas">
+                <i class="fas fa-chart-bar"></i> Estadísticas
+            </a>
+            <a href="#" class="sidebar-nav-item admin-only" data-section="empleados">
+                <i class="fas fa-id-badge"></i> Empleados
+            </a>
+            <a href="#" class="sidebar-nav-item admin-only" data-section="auditoria">
+                <i class="fas fa-shield-alt"></i> Auditoría
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="configuracion">
+                <i class="fas fa-cog"></i> Configuración
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-details">
+                    <p class="user-name" id="userName">Administrador</p>
+                    <p class="user-role" id="userRole">ADMINISTRADOR</p>
+                </div>
+            </div>
+            <a href="#" class="sidebar-nav-item danger" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="main-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1 class="page-title" id="pageTitle">Inicio</h1>
+                    <p class="page-subtitle" id="pageSubtitle">Bienvenido al sistema de gestión</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-theme-toggle" id="themeToggleBtn" title="Cambiar tema" onclick="toggleTheme()">
+                    <i class="fas fa-sun" id="themeToggleIcon"></i>
+                </button>
+                <button class="btn btn-secondary" id="refreshBtn" title="Actualizar">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- ========== SECCIÓN INICIO ========== -->
+        <section id="section-inicio" class="section-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <p class="stat-label">Ventas de Hoy</p>
+                    <p class="stat-value" id="ventasHoy">$0</p>
+                    <p class="stat-change"><i class="fas fa-arrow-up"></i> <span>Hoy</span></p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <p class="stat-label">Pedidos del Día</p>
+                    <p class="stat-value" id="pedidosHoy">0</p>
+                    <p class="stat-change"><i class="fas fa-arrow-up"></i> <span>Hoy</span></p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-hamburger"></i></div>
+                    <p class="stat-label">Total Productos</p>
+                    <p class="stat-value" id="totalProductos">0</p>
+                    <p class="stat-change"><i class="fas fa-cubes"></i> <span>En catálogo</span></p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <p class="stat-label">Stock Bajo</p>
+                    <p class="stat-value" id="stockBajo">0</p>
+                    <p class="stat-change negative"><i class="fas fa-arrow-down"></i> <span>Alertas</span></p>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle" style="color:#ff9800;margin-right:6px;"></i>Alertas de Materia Prima</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="navigateTo('inventario')">
+                        <i class="fas fa-warehouse"></i> Ver Inventario
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr>
+                            <th>Materia Prima</th><th>Unidad</th><th>Stock Actual</th><th>Mínimo</th><th>Estado</th>
+                        </tr></thead>
+                        <tbody id="mpStockBajoTable">
+                            <tr><td colspan="5" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Pedidos Recientes</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="navigateTo('pedidos')">
+                        <i class="fas fa-list"></i> Ver Todos
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr>
+                            <th>#</th><th>Cliente</th><th>Estado</th><th>Total</th><th>Fecha</th>
+                        </tr></thead>
+                        <tbody id="recentPedidosTable">
+                            <tr><td colspan="5" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN USUARIOS ========== -->
+        <section id="section-usuarios" class="section-content" style="display:none;">
+            <div class="section-toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchUsuarios" placeholder="Buscar usuario..." oninput="filterTable('tableUsuarios', this.value)">
+                </div>
+                <button class="btn btn-primary" onclick="openCreateUsuario()">
+                    <i class="fas fa-plus"></i> Nuevo Usuario
+                </button>
+            </div>
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table" id="tableUsuarios">
+                        <thead><tr>
+                            <th>#</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Fecha Registro</th><th>Acciones</th>
+                        </tr></thead>
+                        <tbody id="bodyUsuarios">
+                            <tr><td colspan="6" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN PRODUCTOS ========== -->
+        <section id="section-productos" class="section-content" style="display:none;">
+            <!-- Resumen catálogo -->
+            <div class="stats-grid" style="margin-bottom:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));" id="productoStats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                    <p class="stat-label">Total Productos</p>
+                    <p class="stat-value" id="pTotalCount">0</p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                    <p class="stat-label">Categorías</p>
+                    <p class="stat-value" id="pCategorias">0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <p class="stat-label">Precio Promedio</p>
+                    <p class="stat-value" id="pPrecioPromedio">$0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <p class="stat-label">Disponibles</p>
+                    <p class="stat-value" id="pActivosCount">0</p>
+                </div>
+            </div>
+            <!-- Toolbar -->
+            <div class="section-toolbar">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;">
+                    <div class="search-box" style="max-width:280px;flex:1;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchProductos" placeholder="Buscar producto..." oninput="filterProductos()">
+                    </div>
+                    <div class="filter-tabs" id="catTabs">
+                        <button class="filter-tab active" data-cat="" onclick="setCatFilter(this,'')">Todos</button>
+                        <button class="filter-tab" data-cat="hamburguesa" onclick="setCatFilter(this,'hamburguesa')">Hamburguesas</button>
+                        <button class="filter-tab" data-cat="bebida" onclick="setCatFilter(this,'bebida')">Bebidas</button>
+                        <button class="filter-tab" data-cat="acompanamiento" onclick="setCatFilter(this,'acompanamiento')">Acompañamientos</button>
+                        <button class="filter-tab" data-cat="postre" onclick="setCatFilter(this,'postre')">Postres</button>
+                        <button class="filter-tab" data-cat="otro" onclick="setCatFilter(this,'otro')">Otros</button>
+                        <button class="filter-tab" data-cat="__inactivos" onclick="setCatFilter(this,'__inactivos')"
+                                style="border-color:rgba(196,30,58,0.4);color:var(--color-red-light);">
+                            <i class="fas fa-eye-slash"></i> Inactivos
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="openCreateProducto()">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
+            <!-- Grid de tarjetas -->
+            <div id="productosGrid" class="products-grid">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i> Cargando catálogo...
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN INVENTARIO ========== -->
+        <section id="section-inventario" class="section-content" style="display:none;">
+            <div class="section-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-inv-tab="stock" onclick="setInventarioTab(this,'stock')">
+                        <i class="fas fa-warehouse"></i> Inventario Actual
+                    </button>
+                    <button class="filter-tab" data-inv-tab="movimientos" onclick="setInventarioTab(this,'movimientos')">
+                        <i class="fas fa-exchange-alt"></i> Movimientos
+                    </button>
+                    <button class="filter-tab" data-inv-tab="vencimientos" onclick="setInventarioTab(this,'vencimientos')">
+                        <i class="fas fa-exclamation-triangle" style="color:#ff9800;"></i> Vencimientos
+                        <span id="vencimientosBadge" style="display:none;background:#ff9800;color:#000;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700;margin-left:4px;"></span>
+                    </button>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-primary" onclick="openRegistrarEntrada()">
+                        <i class="fas fa-arrow-down"></i> Registrar Entrada
+                    </button>
+                    <button class="btn btn-secondary" onclick="openRegistrarSalida()">
+                        <i class="fas fa-arrow-up"></i> Registrar Salida
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── Tab: Inventario Actual ── -->
+            <div id="inv-tab-stock">
+                <div class="stats-grid" style="margin-bottom:24px;">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+                        <p class="stat-label">Materias Primas</p>
+                        <p class="stat-value" id="stockTotalMP">0</p>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <p class="stat-label">Stock OK</p>
+                        <p class="stat-value" id="stockOk">0</p>
+                    </div>
+                    <div class="stat-card" style="border-color:rgba(255,152,0,0.4);">
+                        <div class="stat-icon" style="background:rgba(255,152,0,0.12);color:#ff9800;"><i class="fas fa-exclamation-triangle"></i></div>
+                        <p class="stat-label">Stock Bajo</p>
+                        <p class="stat-value" id="stockBajoCount" style="color:#ff9800;">0</p>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                        <p class="stat-label">Crítico / Agotado</p>
+                        <p class="stat-value" id="stockCritico">0</p>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <div class="table-container">
+                        <table class="table" id="tableStock">
+                            <thead><tr>
+                                <th>Materia Prima</th><th>Unidad</th><th>Entradas</th><th>Salidas</th><th>Stock Actual</th><th>Stock Mínimo</th><th>Estado</th>
+                            </tr></thead>
+                            <tbody id="bodyStock">
+                                <tr><td colspan="7" class="text-center text-muted">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Tab: Movimientos ── -->
+            <div id="inv-tab-movimientos" style="display:none;">
+                <div class="section-toolbar" style="padding:0;margin-bottom:16px;">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="" onclick="setInventarioFilter(this,'')">Todos</button>
+                        <button class="filter-tab" data-filter="entrada" onclick="setInventarioFilter(this,'entrada')">Entradas</button>
+                        <button class="filter-tab" data-filter="salida" onclick="setInventarioFilter(this,'salida')">Salidas</button>
+                    </div>
+                </div>
+                <div class="stats-grid" style="margin-bottom:24px;">
+                    <div class="stat-card success">
+                        <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                        <p class="stat-label">Entradas (hoy)</p>
+                        <p class="stat-value" id="entradasHoy">0</p>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                        <p class="stat-label">Salidas (hoy)</p>
+                        <p class="stat-value" id="salidasHoy">0</p>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <p class="stat-label">Total Movimientos</p>
+                        <p class="stat-value" id="totalMovimientos">0</p>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <div class="table-container">
+                        <table class="table" id="tableInventario">
+                            <thead><tr>
+                                <th>#</th><th>Ingrediente</th><th>Tipo</th><th>Cantidad</th><th>Costo/U.</th><th>Impacto Econ.</th><th>Vencimiento</th><th>Info</th><th>Registrado por</th><th>Fecha</th>
+                            </tr></thead>
+                            <tbody id="bodyInventario">
+                                <tr><td colspan="10" class="text-center text-muted">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Tab: Vencimientos ── -->
+            <div id="inv-tab-vencimientos" style="display:none;">
+                <div style="background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.25);border-radius:10px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;">
+                    <i class="fas fa-exclamation-triangle" style="color:#ff9800;font-size:18px;"></i>
+                    <span style="font-size:13px;color:var(--color-gray-light);">Ingredientes con fecha de vencimiento en los próximos <strong style="color:#ff9800;">14 días</strong>. Revisa el stock y toma acciones preventivas.</span>
+                </div>
+                <div class="content-section">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr>
+                                <th>Ingrediente</th><th>Cantidad del lote</th><th>Costo/U.</th><th>Fecha Vencimiento</th><th>Días Restantes</th><th>Proveedor</th>
+                            </tr></thead>
+                            <tbody id="bodyVencimientos">
+                                <tr><td colspan="6" class="text-center text-muted">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN PROVEEDORES ========== -->
+        <section id="section-proveedores" class="section-content" style="display:none;">
+            <!-- Stat cards -->
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-truck"></i></div>
+                    <p class="stat-label">Total Proveedores</p>
+                    <p class="stat-value" id="provTotalCount">0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <p class="stat-label">Activos</p>
+                    <p class="stat-value" id="provActivosCount">0</p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                    <p class="stat-label">Con Correo</p>
+                    <p class="stat-value" id="provConCorreo">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+                    <p class="stat-label">Con Productos</p>
+                    <p class="stat-value" id="provConProductos">0</p>
+                </div>
+            </div>
+            <!-- Toolbar -->
+            <div class="section-toolbar">
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:1;">
+                    <div class="search-box" style="max-width:300px;flex:1;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchProveedores" placeholder="Buscar proveedor..." oninput="filterProveedores()">
+                    </div>
+                    <div class="filter-tabs" id="provEstadoTabs">
+                        <button class="filter-tab active" onclick="setProvFilter(this,'todos')">Todos</button>
+                        <button class="filter-tab" onclick="setProvFilter(this,'activos')">Activos</button>
+                        <button class="filter-tab" onclick="setProvFilter(this,'inactivos')"
+                                style="border-color:rgba(196,30,58,0.4);color:var(--color-red-light);">
+                            <i class="fas fa-eye-slash"></i> Inactivos
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary admin-only" onclick="openCreateProveedor()">
+                    <i class="fas fa-plus"></i> Nuevo Proveedor
+                </button>
+            </div>
+            <!-- Table -->
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
+                            <th>Productos que ofrece</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr></thead>
+                        <tbody id="bodyProveedores">
+                            <tr><td colspan="7" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN PEDIDOS ========== -->
+        <section id="section-pedidos" class="section-content" style="display:none;">
+            <div class="section-toolbar" style="flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="" onclick="setPedidoFilter(this, '')">Todos</button>
+                        <button class="filter-tab" data-filter="pendiente" onclick="setPedidoFilter(this, 'pendiente')">Pendientes</button>
+                        <button class="filter-tab" data-filter="en_proceso" onclick="setPedidoFilter(this, 'en_proceso')">En Proceso</button>
+                        <button class="filter-tab" data-filter="recibido" onclick="setPedidoFilter(this, 'recibido')"
+                                style="border-color:rgba(33,150,243,.4);color:#2196f3;">
+                            <i class="fas fa-inbox"></i> Recibidos
+                        </button>
+                        <button class="filter-tab" data-filter="enviado" onclick="setPedidoFilter(this, 'enviado')"
+                                style="border-color:rgba(245,159,0,.4);color:var(--color-gold);">
+                            <i class="fas fa-motorcycle"></i> Enviados
+                        </button>
+                        <button class="filter-tab" data-filter="completado" onclick="setPedidoFilter(this, 'completado')">Completados</button>
+                        <button class="filter-tab" data-filter="cancelado" onclick="setPedidoFilter(this, 'cancelado')">Cancelados</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchPedidos" placeholder="Cliente o fecha..." oninput="filterPedidos(this.value)">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="openCreatePedido()">
+                    <i class="fas fa-plus"></i> Nuevo Pedido
+                </button>
+            </div>
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table" id="tablePedidos">
+                        <thead><tr>
+                            <th>#</th><th>Cliente</th><th>Ubicación</th><th>Items</th><th>Estado</th><th>Total</th><th>Fecha</th><th>Acciones</th>
+                        </tr></thead>
+                        <tbody id="bodyPedidos">
+                            <tr><td colspan="8" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN COCINA ========== -->
+        <section id="section-cocina" class="section-content" style="display:none;">
+            <!-- Header -->
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+                <div>
+                    <h2 class="section-title"><i class="fas fa-fire-alt" style="color:#ff6b35;"></i> Cocina en Tiempo Real</h2>
+                    <p style="color:var(--color-gray);font-size:13px;margin-top:4px;">
+                        <i class="fas fa-sync-alt" id="cocinaRefreshIcon" style="margin-right:4px;"></i>
+                        Auto-refresca cada 30s · Actualizado hace <span id="cocinaLastUpdate">0s</span>
+                    </p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <div class="filter-tabs" id="cocinaVistaTabs">
+                        <button class="filter-tab active" onclick="setCocinaVista(this,'domicilio')"
+                                style="border-color:rgba(245,159,0,.4);">
+                            <i class="fas fa-motorcycle"></i> Domicilio / Recoge
+                        </button>
+                        <button class="filter-tab" onclick="setCocinaVista(this,'mesas')"
+                                style="border-color:rgba(33,150,243,.4);">
+                            <i class="fas fa-chair"></i> Mesas / Sala
+                        </button>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="loadCocina()" title="Recargar ahora">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Leyenda -->
+            <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;font-size:12px;color:var(--color-gray);">
+                <span><i class="fas fa-circle" style="color:#4caf50;"></i> Ítem listo</span>
+                <span><i class="fas fa-circle" style="color:#ff9800;"></i> 10–20 min</span>
+                <span><i class="fas fa-circle" style="color:#e84545;"></i> &gt;20 min — urgente</span>
+                <span><i class="fas fa-check-double" style="color:#4caf50;"></i> Pedido completo</span>
+            </div>
+            <!-- Grid de tarjetas -->
+            <div id="cocinaGrid" class="kitchen-grid">
+                <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN MESAS ========== -->
+        <section id="section-mesas" class="section-content" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+                <div>
+                    <p style="font-size:13px;color:var(--color-gray);margin-top:4px;">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#e84545;margin-right:5px;"></span>Recién ocupada &nbsp;
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f59f00;margin-right:5px;margin-left:8px;"></span>En curso &nbsp;
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2e7d32;margin-right:5px;margin-left:8px;"></span>Libre (≥ 30 min)
+                    </p>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="font-size:12px;color:var(--color-gray);">
+                        Actualizado hace <span id="mesasLastUpdate">0s</span>
+                    </span>
+                    <button class="btn btn-secondary btn-sm" onclick="loadMesas()">
+                        <i class="fas fa-sync-alt" id="mesasRefreshIcon"></i> Actualizar
+                    </button>
+                </div>
+            </div>
+            <div id="mesasContainer"></div>
+        </section>
+
+        <!-- ========== SECCIÓN VENTAS ========== -->
+        <section id="section-ventas" class="section-content" style="display:none;">
+            <div class="section-toolbar" style="flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div class="date-filter">
+                        <input type="date" class="form-input" id="ventaFechaInicio" style="width:160px;">
+                        <span style="color:var(--color-gray);">—</span>
+                        <input type="date" class="form-input" id="ventaFechaFin" style="width:160px;">
+                        <button class="btn btn-secondary btn-sm" onclick="loadVentas()"><i class="fas fa-filter"></i></button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchVentas" placeholder="Cliente o fecha..." oninput="filterVentas(this.value)">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="openCreateVenta()">
+                    <i class="fas fa-plus"></i> Nueva Venta
+                </button>
+            </div>
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <p class="stat-label">Total del Día</p>
+                    <p class="stat-value" id="ventaTotalDia">$0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <p class="stat-label">Ventas Completadas</p>
+                    <p class="stat-value" id="ventasCompletadas">0</p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                    <p class="stat-label">Ventas Canceladas</p>
+                    <p class="stat-value" id="ventasCanceladas">0</p>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table" id="tableVentas">
+                        <thead><tr>
+                            <th>#</th><th>Cajero</th><th>Pedido</th><th>Método Pago</th><th>Total</th><th>Estado</th><th>Fecha</th><th>Acciones</th>
+                        </tr></thead>
+                        <tbody id="bodyVentas">
+                            <tr><td colspan="8" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN FACTURACIÓN ========== -->
+        <section id="section-facturacion" class="section-content" style="display:none;">
+            <div class="section-toolbar" style="flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="pendiente" onclick="setFacturaFilter(this, 'pendiente')">
+                            <i class="fas fa-clock" style="color:#ff9800;"></i> Pendientes
+                        </button>
+                        <button class="filter-tab" data-filter="pagada" onclick="setFacturaFilter(this, 'pagada')">Cobradas</button>
+                        <button class="filter-tab" data-filter="anulada" onclick="setFacturaFilter(this, 'anulada')">Anuladas</button>
+                        <button class="filter-tab" data-filter="" onclick="setFacturaFilter(this, '')">Todas</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchFacturas" placeholder="Cliente o # pedido..." oninput="filterFacturas(this.value)">
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;color:var(--color-gray);font-size:12px;">
+                        <i class="fas fa-sync-alt" id="factRefreshIcon" style="color:var(--color-gold);"></i>
+                        <span id="factLastUpdate">Actualizando...</span>
+                    </span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.25);border-radius:8px;padding:5px 10px;">
+                        <i class="fas fa-redo-alt" style="color:var(--color-gold);font-size:11px;"></i>
+                        <span style="color:var(--color-gray);">Reinicio en:</span>
+                        <strong id="factNextReset" style="color:var(--color-gold);font-variant-numeric:tabular-nums;letter-spacing:1px;">--:--:--</strong>
+                    </span>
+                </div>
+            </div>
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-invoice"></i></div>
+                    <p class="stat-label">Total Facturas</p>
+                    <p class="stat-value" id="factTotal">0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-check"></i></div>
+                    <p class="stat-label">Cobradas</p>
+                    <p class="stat-value" id="factPagadas">0</p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <p class="stat-label">Pendientes</p>
+                    <p class="stat-value" id="factPendientes">0</p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <p class="stat-label">Total Cobrado</p>
+                    <p class="stat-value" id="factCobrado">$0</p>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table" id="tableFacturas">
+                        <thead><tr>
+                            <th>#</th><th>Cliente</th><th>Subtotal</th><th>Total</th><th>Estado</th><th>Fecha</th><th>Acciones</th>
+                        </tr></thead>
+                        <tbody id="bodyFacturas">
+                            <tr><td colspan="8" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN ESTADÍSTICAS ========== -->
+        <section id="section-estadisticas" class="section-content" style="display:none;">
+            <div class="section-toolbar">
+                <div class="date-filter">
+                    <label style="color:var(--color-gray);font-size:13px;">Período:</label>
+                    <input type="date" class="form-input" id="statInicio" style="width:160px;">
+                    <span style="color:var(--color-gray);">—</span>
+                    <input type="date" class="form-input" id="statFin" style="width:160px;">
+                    <button class="btn btn-primary btn-sm" onclick="loadEstadisticas()">
+                        <i class="fas fa-chart-line"></i> Generar
+                    </button>
+                </div>
+            </div>
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <p class="stat-label">Ingresos del Período</p>
+                    <p class="stat-value" id="statIngresos">$0</p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <p class="stat-label">Ventas Realizadas</p>
+                    <p class="stat-value" id="statVentas">0</p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                    <p class="stat-label">Pedidos Totales</p>
+                    <p class="stat-value" id="statPedidos">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                    <p class="stat-label">Pedidos Completados</p>
+                    <p class="stat-value" id="statCompletados">0</p>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+                <div class="content-section">
+                    <div class="section-header" style="flex-wrap:wrap;gap:8px;">
+                        <h2 class="section-title" id="chartVentasTitle">Ventas por Semana</h2>
+                        <div class="filter-tabs" id="chartViewTabs" style="margin:0;">
+                            <button class="filter-tab" data-view="diario"  onclick="setChartView(this,'diario')">Diario</button>
+                            <button class="filter-tab active" data-view="semanal" onclick="setChartView(this,'semanal')">Semanal</button>
+                            <button class="filter-tab" data-view="mensual" onclick="setChartView(this,'mensual')">Mensual</button>
+                        </div>
+                    </div>
+                    <canvas id="chartVentas" height="200"></canvas>
+                </div>
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Pedidos por Estado</h2>
+                    </div>
+                    <canvas id="chartPedidos" height="200"></canvas>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Top 10 Productos Más Vendidos</h2>
+                </div>
+                <canvas id="chartProductos" height="120"></canvas>
+            </div>
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Ranking de Productos</h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr>
+                            <th>#</th><th>Producto</th><th>Unidades Vendidas</th><th>Ingresos</th>
+                        </tr></thead>
+                        <tbody id="bodyTopProductos">
+                            <tr><td colspan="4" class="text-center text-muted">Seleccione un período y haga clic en Generar</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-user-chart" style="color:var(--color-gold);margin-right:8px;"></i>Rendimiento por Usuario</h2>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead><tr>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Ventas</th>
+                            <th>Monto Ventas</th>
+                            <th>Pedidos</th>
+                            <th>Completados</th>
+                            <th>Cancelados</th>
+                            <th>% Éxito</th>
+                        </tr></thead>
+                        <tbody id="bodyRendimientoUsuarios">
+                            <tr><td colspan="8" class="text-center text-muted">Seleccione un período y haga clic en Generar</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="content-section" style="margin-top:0;">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-magic" style="color:var(--color-gold);margin-right:8px;"></i>Predicción de Ventas por Día</h2>
+                </div>
+                <div id="prediccionContainer">
+                    <p style="color:var(--color-gray);text-align:center;padding:20px;">Haz clic en "Generar" para ver las predicciones por día de semana</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN CONFIGURACIÓN ========== -->
+        <section id="section-configuracion" class="section-content" style="display:none;">
+            <div style="display:flex;flex-direction:column;gap:24px;">
+
+                <!-- ── PERFIL PERSONAL ── -->
+                <div class="content-section" style="margin-bottom:0;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-user-circle"></i> Mi Perfil Personal</h2>
+                    </div>
+                    <div style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start;">
+
+                        <!-- Foto de perfil (clickeable completa) -->
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:130px;">
+                            <label for="fotoPerfilInput" class="profile-photo-label" title="Clic para cambiar foto">
+                                <div id="profileAvatarPreview" class="profile-avatar-preview">A</div>
+                                <div class="profile-photo-overlay"><i class="fas fa-camera"></i><span>Cambiar</span></div>
+                            </label>
+                            <input type="file" id="fotoPerfilInput" accept="image/*"
+                                style="display:none;" onchange="previewFotoPerfil(this)">
+                            <button class="btn btn-sm" onclick="quitarFotoPerfil()"
+                                style="font-size:0.7rem;background:none;border:1px solid rgba(196,30,58,0.35);
+                                       color:var(--color-red-light);padding:5px 10px;border-radius:6px;">
+                                <i class="fas fa-trash"></i> Quitar foto
+                            </button>
+                        </div>
+
+                        <!-- Campos del formulario -->
+                        <div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                                <div class="form-group">
+                                    <label class="form-label">Nombres *</label>
+                                    <input type="text" class="form-input" id="pNombre" placeholder="Tu nombre">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Apellidos</label>
+                                    <input type="text" class="form-input" id="pApellidos" placeholder="Tus apellidos">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Edad</label>
+                                    <input type="number" class="form-input" id="pEdad"
+                                        placeholder="Edad" min="15" max="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Teléfono</label>
+                                    <div id="pTelefonoWrap"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-input" id="pCorreo"
+                                        disabled style="opacity:0.6;" placeholder="tu@correo.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Rol</label>
+                                    <input type="text" class="form-input" id="pRol"
+                                        disabled style="opacity:0.6;">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="guardarPerfil()" style="margin-top:6px;">
+                                <i class="fas fa-save"></i> Guardar Perfil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── CAMBIAR CONTRASEÑA ── -->
+                <div class="content-section" style="margin-bottom:0;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-lock"></i> Cambiar Contraseña</h2>
+                    </div>
+                    <div class="config-password-grid">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Contraseña Actual</label>
+                            <input type="password" class="form-input config-pass-input" id="passActual"
+                                placeholder="Contraseña actual" autocomplete="current-password">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Nueva Contraseña</label>
+                            <input type="password" class="form-input config-pass-input" id="passNueva"
+                                placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Confirmar Nueva</label>
+                            <input type="password" class="form-input config-pass-input" id="passConfirmar"
+                                placeholder="Repite la nueva contraseña" autocomplete="new-password">
+                        </div>
+                        <div style="display:flex;align-items:flex-end;padding-bottom:1px;">
+                            <button class="btn btn-danger config-pass-btn" onclick="solicitarCambioPassword()">
+                                <i class="fas fa-key"></i> Cambiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── ACCESIBILIDAD Y APARIENCIA ── -->
+                <div class="content-section" style="margin-bottom:0;">
+                    <div class="section-header" style="flex-wrap:wrap;gap:10px;">
+                        <h2 class="section-title"><i class="fas fa-universal-access"></i> Accesibilidad y Apariencia</h2>
+                        <button class="a11y-reset-btn" onclick="resetA11y()"><i class="fas fa-undo"></i> Restablecer todo</button>
+                    </div>
+                    <div class="a11y-grid">
+
+                        <!-- Tema Visual -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-moon"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Tema Visual</div>
+                                    <div class="a11y-control-desc">Apariencia oscura o clara de la interfaz</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group">
+                                <button class="a11y-toggle active" id="a11yThemeDark" onclick="setTheme('dark')">
+                                    <i class="fas fa-moon"></i> Oscuro
+                                </button>
+                                <button class="a11y-toggle" id="a11yThemeLight" onclick="setTheme('light')">
+                                    <i class="fas fa-sun"></i> Claro
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Contraste -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-adjust"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Contraste</div>
+                                    <div class="a11y-control-desc">Aumenta el contraste visual de colores</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group">
+                                <button class="a11y-toggle active" id="a11yContrastNormal" onclick="setA11yContrast('normal')">Normal</button>
+                                <button class="a11y-toggle" id="a11yContrastHigh" onclick="setA11yContrast('high')">Alto contraste</button>
+                            </div>
+                        </div>
+
+                        <!-- Tamaño de Texto - 5 botones -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-text-height"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Tamaño de Texto</div>
+                                    <div class="a11y-control-desc">Escala del texto en la interfaz</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group a11y-5-group">
+                                <button class="a11y-toggle" id="a11yFs90"  onclick="setA11yFontSize(90)"><i class="fas fa-font a11y-icon-xs"></i><span>Peq.</span></button>
+                                <button class="a11y-toggle active" id="a11yFs100" onclick="setA11yFontSize(100)"><i class="fas fa-font a11y-icon-sm"></i><span>Normal</span></button>
+                                <button class="a11y-toggle" id="a11yFs110" onclick="setA11yFontSize(110)"><i class="fas fa-font a11y-icon-md"></i><span>Grande</span></button>
+                                <button class="a11y-toggle" id="a11yFs125" onclick="setA11yFontSize(125)"><i class="fas fa-font a11y-icon-lg"></i><span>XL</span></button>
+                                <button class="a11y-toggle" id="a11yFs140" onclick="setA11yFontSize(140)"><i class="fas fa-font a11y-icon-xl"></i><span>XXL</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Espaciado - 3 botones -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-grip-lines"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Espaciado del Texto</div>
+                                    <div class="a11y-control-desc">Interlineado y separación entre letras</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group">
+                                <button class="a11y-toggle active" id="a11ySp0" onclick="setA11ySpacing(0)"><i class="fas fa-compress-alt"></i> Compacto</button>
+                                <button class="a11y-toggle" id="a11ySp2" onclick="setA11ySpacing(2)"><i class="fas fa-equals"></i> Normal</button>
+                                <button class="a11y-toggle" id="a11ySp5" onclick="setA11ySpacing(5)"><i class="fas fa-expand-alt"></i> Amplio</button>
+                            </div>
+                        </div>
+
+                        <!-- Dislexia -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-book-open"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Apto para Dislexia</div>
+                                    <div class="a11y-control-desc">Fuente y espaciado más fácil de leer</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group">
+                                <button class="a11y-toggle active" id="a11yDyslexiaOff" onclick="setA11yDyslexia(false)">Desactivado</button>
+                                <button class="a11y-toggle" id="a11yDyslexiaOn" onclick="setA11yDyslexia(true)">Activado</button>
+                            </div>
+                        </div>
+
+                        <!-- Alineación -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-align-left"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Alineación de Texto</div>
+                                    <div class="a11y-control-desc">Dirección del contenido textual</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group">
+                                <button class="a11y-toggle active" id="a11yAlignLeft" onclick="setA11yAlign('left')"><i class="fas fa-align-left"></i> Izquierda</button>
+                                <button class="a11y-toggle" id="a11yAlignCenter" onclick="setA11yAlign('center')"><i class="fas fa-align-center"></i> Centro</button>
+                                <button class="a11y-toggle" id="a11yAlignJustify" onclick="setA11yAlign('justify')"><i class="fas fa-align-justify"></i> Justif.</button>
+                            </div>
+                        </div>
+
+                        <!-- Saturación - 5 botones -->
+                        <div class="a11y-control">
+                            <div class="a11y-control-header">
+                                <div class="a11y-control-icon"><i class="fas fa-palette"></i></div>
+                                <div class="a11y-control-info">
+                                    <div class="a11y-control-label">Saturación de Color</div>
+                                    <div class="a11y-control-desc">Intensidad de los colores de la interfaz</div>
+                                </div>
+                            </div>
+                            <div class="a11y-toggle-group a11y-5-group">
+                                <button class="a11y-toggle" id="a11ySat0"   onclick="setA11ySaturation(0)"><i class="fas fa-tint-slash"></i><span>Grises</span></button>
+                                <button class="a11y-toggle" id="a11ySat50"  onclick="setA11ySaturation(50)"><i class="fas fa-adjust"></i><span>Suave</span></button>
+                                <button class="a11y-toggle active" id="a11ySat100" onclick="setA11ySaturation(100)"><i class="fas fa-tint"></i><span>Normal</span></button>
+                                <button class="a11y-toggle" id="a11ySat150" onclick="setA11ySaturation(150)"><i class="fas fa-tint" style="color:var(--color-gold-light)"></i><span>Vivo</span></button>
+                                <button class="a11y-toggle" id="a11ySat200" onclick="setA11ySaturation(200)"><i class="fas fa-fire"></i><span>Intenso</span></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ── INFORMACIÓN DEL SISTEMA ── -->
+                <div class="content-section" style="margin-bottom:0;">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-info-circle"></i> Información del Sistema</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="updateSysInfo()">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </button>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Sistema</span>
+                            <span class="info-value" id="sysVersion">La Milagrosa v1.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Usuario activo</span>
+                            <span class="info-value" id="sysUser">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha y Hora</span>
+                            <span class="info-value" id="sysDate">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Módulos activos</span>
+                            <span class="info-value" id="sysModules">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Backend</span>
+                            <span class="info-value">Node.js + Express</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Base de datos</span>
+                            <span class="info-value">MySQL / lamilagrosa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN EMPLEADOS ========== -->
+        <section id="section-empleados" class="section-content" style="display:none;">
+
+            <!-- Stats -->
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-id-badge"></i></div>
+                    <p class="stat-label">Total Empleados</p>
+                    <p class="stat-value" id="empStatTotal">0</p>
+                    <p class="stat-change"><i class="fas fa-users"></i> <span>Registrados</span></p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                    <p class="stat-label">Activos</p>
+                    <p class="stat-value" id="empStatActivos">0</p>
+                    <p class="stat-change"><i class="fas fa-circle" style="font-size:8px;"></i> <span>En funciones</span></p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-umbrella-beach"></i></div>
+                    <p class="stat-label">Ausentes</p>
+                    <p class="stat-value" id="empStatAusentes">0</p>
+                    <p class="stat-change"><i class="fas fa-clock"></i> <span>Vacaciones / Permiso</span></p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="fas fa-user-slash"></i></div>
+                    <p class="stat-label">Inactivos / Retirados</p>
+                    <p class="stat-value" id="empStatInactivos">0</p>
+                    <p class="stat-change negative"><i class="fas fa-ban"></i> <span>Sin acceso</span></p>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="section-toolbar">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+                    <div class="filter-tabs" id="empEstadoTabs">
+                        <button class="filter-tab active" data-estado="" onclick="setEmpEstadoFilter(this,'')">Todos</button>
+                        <button class="filter-tab" data-estado="activo" onclick="setEmpEstadoFilter(this,'activo')">Activos</button>
+                        <button class="filter-tab" data-estado="vacaciones" onclick="setEmpEstadoFilter(this,'vacaciones')">Vacaciones</button>
+                        <button class="filter-tab" data-estado="permiso" onclick="setEmpEstadoFilter(this,'permiso')">Permiso</button>
+                        <button class="filter-tab" data-estado="inactivo" onclick="setEmpEstadoFilter(this,'inactivo')">Inactivos</button>
+                        <button class="filter-tab" data-estado="retirado" onclick="setEmpEstadoFilter(this,'retirado')">Retirados</button>
+                    </div>
+                    <div class="search-box" style="max-width:260px;flex:1;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="empleadoSearch" placeholder="Buscar empleado..." oninput="filtrarEmpleados()">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="abrirModalEmpleado()">
+                    <i class="fas fa-plus"></i> Nueva Ficha Laboral
+                </button>
+            </div>
+
+            <!-- Tabla -->
+            <div class="content-section">
+                <div class="table-container">
+                    <table class="table" id="empleadosTable">
+                        <thead>
+                            <tr>
+                                <th>Empleado</th>
+                                <th>Documento</th>
+                                <th>Cargo</th>
+                                <th>Contrato</th>
+                                <th>Salario</th>
+                                <th>Antigüedad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="empleadosTbody">
+                            <tr><td colspan="8" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN AUDITORÍA ========== -->
+        <section id="section-auditoria" class="section-content" style="display:none;">
+
+            <!-- Stats -->
+            <div class="stats-grid" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-list-alt"></i></div>
+                    <p class="stat-label">Total Registros</p>
+                    <p class="stat-value" id="auditStatTotal">—</p>
+                    <p class="stat-change"><i class="fas fa-database"></i> <span>En el sistema</span></p>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                    <p class="stat-label">Acciones Críticas</p>
+                    <p class="stat-value" id="auditStatCriticas">—</p>
+                    <p class="stat-change negative"><i class="fas fa-shield-alt"></i> <span>Requieren atención</span></p>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-cubes"></i></div>
+                    <p class="stat-label">Módulos Registrados</p>
+                    <p class="stat-value" id="auditStatModulos">—</p>
+                    <p class="stat-change"><i class="fas fa-layer-group"></i> <span>Con actividad</span></p>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <p class="stat-label">Página Actual</p>
+                    <p class="stat-value" id="auditStatPagina">1</p>
+                    <p class="stat-change"><i class="fas fa-file-alt"></i> <span>de <span id="auditStatTotalPags">—</span></span></p>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="content-section" style="margin-bottom:20px;">
+                <div class="section-header" style="margin-bottom:16px;">
+                    <h2 class="section-title"><i class="fas fa-filter" style="color:var(--color-gold);margin-right:8px;"></i>Filtros de Búsqueda</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="resetAuditoriaFiltros()">
+                        <i class="fas fa-times"></i> Limpiar filtros
+                    </button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;flex-wrap:wrap;">
+                    <div>
+                        <label class="form-label" style="font-size:11px;margin-bottom:6px;">Acción / descripción</label>
+                        <div class="search-box" style="max-width:100%;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="auditAccionFilter" placeholder="Buscar acción...">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size:11px;margin-bottom:6px;">Módulo</label>
+                        <select class="form-input" id="auditModuloFilter" style="padding:10px 14px;font-size:14px;">
+                            <option value="">Todos los módulos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size:11px;margin-bottom:6px;">Desde</label>
+                        <input type="date" class="form-input" id="auditFechaInicio" style="padding:10px 14px;font-size:14px;">
+                    </div>
+                    <div>
+                        <label class="form-label" style="font-size:11px;margin-bottom:6px;">Hasta</label>
+                        <input type="date" class="form-input" id="auditFechaFin" style="padding:10px 14px;font-size:14px;">
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <label class="audit-critica-check" style="margin-bottom:2px;">
+                            <input type="checkbox" id="auditSoloCriticas">
+                            <span>Solo críticas</span>
+                        </label>
+                        <button class="btn btn-primary btn-sm" onclick="loadAuditoria(1)">
+                            <i class="fas fa-search"></i> Filtrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-shield-alt" style="color:var(--color-gold);margin-right:8px;"></i>Historial de Acciones</h2>
+                    <div id="auditoriaPagination" class="audit-pagination-inline"></div>
+                </div>
+                <div class="table-container">
+                    <table class="table" id="auditoriaTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha / Hora</th>
+                                <th>Usuario</th>
+                                <th>Módulo</th>
+                                <th>Acción</th>
+                                <th>Descripción</th>
+                                <th>IP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditoriaTbody">
+                            <tr><td colspan="6" class="text-center text-muted">Cargando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ========== MODAL PRINCIPAL ========== -->
+<div id="mainModal" class="modal-overlay">
+    <div class="modal-container" id="modalContainer">
+        <div class="modal-header">
+            <h3 id="modalTitle">Título</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter">
+            <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+            <button class="btn btn-primary" id="modalSaveBtn">
+                <i class="fas fa-save"></i> Guardar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL CONFIRMACIÓN ========== -->
+<div id="confirmModal" class="modal-overlay">
+    <div class="modal-container modal-sm">
+        <div class="modal-header">
+            <h3 id="confirmTitle"><i class="fas fa-exclamation-triangle" style="color:var(--color-red);"></i> Confirmar</h3>
+        </div>
+        <div class="modal-body">
+            <p id="confirmMsg" style="color:var(--color-gray-light);line-height:1.6;">¿Estás seguro de eliminar este registro? Esta acción no se puede deshacer.</p>
+            <div id="confirmExtra"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeConfirm()">Cancelar</button>
+            <button class="btn btn-danger" id="confirmOkBtn">
+                <i class="fas fa-trash"></i> Eliminar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL DETALLE PEDIDO ========== -->
+<div id="detailModal" class="modal-overlay">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3 id="detailModalTitle">Detalle del Pedido</h3>
+            <button class="modal-close" onclick="closeDetailModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeDetailModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL EMPLEADO ========== -->
+<div id="empleadoModal" class="modal-overlay">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3 id="empleadoModalTitle"><i class="fas fa-id-badge"></i> Ficha Laboral</h3>
+            <button class="modal-close" onclick="cerrarModalEmpleado()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="empId">
+
+            <!-- Foto + campos superiores -->
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:6px;">
+                <!-- Foto -->
+                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:110px;">
+                    <div id="empAvatarWrap" style="
+                        width:96px;height:96px;border-radius:50%;overflow:hidden;
+                        border:3px solid rgba(212,175,55,0.4);
+                        background:linear-gradient(135deg,var(--color-gold),var(--color-gold-dark));
+                        display:flex;align-items:center;justify-content:center;
+                        font-size:34px;font-weight:700;color:var(--color-black);position:relative;">
+                        <img id="empFotoPreview" src="" alt=""
+                             style="width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;">
+                        <span id="empAvatarInitial" style="position:relative;z-index:1;">?</span>
+                    </div>
+                    <label for="empFotoInput" style="cursor:pointer;">
+                        <div class="btn btn-secondary btn-sm" style="font-size:12px;pointer-events:none;">
+                            <i class="fas fa-camera"></i> Foto
+                        </div>
+                    </label>
+                    <button type="button" class="btn btn-sm" id="empQuitarFotoBtn"
+                            onclick="quitarFotoEmpleado()" style="display:none;font-size:11px;
+                            background:none;border:1px solid rgba(196,30,58,0.35);
+                            color:var(--color-red-light);padding:5px 10px;border-radius:6px;">
+                        <i class="fas fa-trash"></i> Quitar
+                    </button>
+                    <input type="file" id="empFotoInput" accept="image/jpeg,image/png"
+                           style="display:none" onchange="previewFotoEmpleado(event)">
+                </div>
+
+                <!-- Columna derecha: usuario + documento + fecha -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                    <div class="form-group" style="grid-column:1/-1;margin-bottom:0;">
+                        <label class="form-label">Usuario del sistema *</label>
+                        <select class="form-input" id="empUsuarioId" style="padding:12px 14px;font-size:14px;"></select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label">Tipo de documento</label>
+                        <select class="form-input" id="empTipoDoc" style="padding:12px 14px;font-size:14px;">
+                            <option value="CC">Cédula de Ciudadanía</option>
+                            <option value="TI">Tarjeta de Identidad</option>
+                            <option value="CE">Cédula de Extranjería</option>
+                            <option value="PA">Pasaporte</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label class="form-label">Número de documento *</label>
+                        <input type="text" class="form-input" id="empNumDoc" placeholder="1234567890">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Separador -->
+            <hr style="border-color:rgba(212,175,55,0.12);margin:18px 0;">
+
+            <!-- Grid principal -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="form-group">
+                    <label class="form-label">Fecha de ingreso *</label>
+                    <input type="date" class="form-input" id="empFechaIngreso">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cargo *</label>
+                    <input type="text" class="form-input" id="empCargo" placeholder="Ej: Mesero, Cajero...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tipo de contrato</label>
+                    <select class="form-input" id="empTipoContrato" style="padding:12px 14px;font-size:14px;">
+                        <option value="indefinido">Indefinido</option>
+                        <option value="fijo">Término fijo</option>
+                        <option value="obra">Obra o labor</option>
+                        <option value="aprendizaje">Aprendizaje</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Salario (COP)</label>
+                    <input type="number" class="form-input" id="empSalario" placeholder="0" min="0">
+                </div>
+            </div>
+
+            <!-- Contacto emergencia -->
+            <p style="font-size:11px;color:var(--color-gray);text-transform:uppercase;letter-spacing:1px;
+                      font-weight:600;margin:4px 0 12px;">Contacto de Emergencia</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="form-group">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-input" id="empContactoNombre" placeholder="Nombre completo">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <div id="empContactoTelWrap"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Notas adicionales</label>
+                <textarea class="form-input" id="empNotas" rows="2"
+                          placeholder="Observaciones, notas internas..." style="resize:vertical;"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="cerrarModalEmpleado()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarEmpleado()">
+                <i class="fas fa-save"></i> Guardar Ficha
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL ESTADO LABORAL ========== -->
+<div id="estadoModal" class="modal-overlay">
+    <div class="modal-container" style="max-width:440px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-exchange-alt" style="color:var(--color-gold);margin-right:8px;"></i> Cambiar Estado Laboral</h3>
+            <button class="modal-close" onclick="cerrarModalEstado()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="estadoEmpId">
+
+            <!-- Empleado info banner -->
+            <div style="
+                background:var(--color-black-medium);border-radius:10px;
+                padding:14px 18px;margin-bottom:20px;
+                border-left:4px solid var(--color-gold);
+                display:flex;align-items:center;gap:14px;">
+                <div style="
+                    width:42px;height:42px;border-radius:50%;flex-shrink:0;
+                    background:linear-gradient(135deg,var(--color-gold),var(--color-gold-dark));
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:17px;font-weight:700;color:var(--color-black);"
+                    id="estadoEmpInitial">?</div>
+                <div>
+                    <p id="estadoEmpNombre" style="font-weight:700;color:var(--color-white);font-size:15px;margin:0 0 2px;"></p>
+                    <p id="estadoEmpActual" style="font-size:12px;color:var(--color-gray);margin:0;"></p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nuevo estado *</label>
+                <select class="form-input" id="estadoNuevo" style="padding:12px 14px;font-size:14px;">
+                    <option value="activo">✅ Activo</option>
+                    <option value="vacaciones">🏖 Vacaciones</option>
+                    <option value="permiso">📋 Permiso</option>
+                    <option value="inactivo">⛔ Inactivo</option>
+                    <option value="retirado">🚪 Retirado</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">
+                    Motivo *
+                    <span style="color:var(--color-gray);font-size:10px;text-transform:none;font-weight:400;margin-left:6px;">mínimo 10 caracteres</span>
+                </label>
+                <textarea class="form-input" id="estadoMotivo" rows="3"
+                          placeholder="Describe el motivo del cambio de estado..."
+                          style="resize:vertical;"></textarea>
+                <p id="estadoMotivoLen" style="font-size:11px;color:var(--color-gray);margin-top:4px;text-align:right;">0 / 10 mínimo</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="cerrarModalEstado()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarEstado()">
+                <i class="fas fa-check"></i> Aplicar Cambio
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL HISTORIAL DE ESTADOS ========== -->
+<div id="historialEstadoModal" class="modal-overlay">
+    <div class="modal-container modal-lg">
+        <div class="modal-header">
+            <h3 id="historialEstadoTitle"><i class="fas fa-history" style="color:var(--color-gold);margin-right:8px;"></i> Historial de Estados</h3>
+            <button class="modal-close" onclick="document.getElementById('historialEstadoModal').classList.remove('active')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="historialEstadoBody">
+            <div class="loading-state" style="padding:40px;"><i class="fas fa-spinner fa-spin"></i><span>Cargando historial...</span></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="document.getElementById('historialEstadoModal').classList.remove('active')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<!-- Modal de inactividad -->
+<div id="inactivityModal" style="
+    display:none;position:fixed;inset:0;z-index:9999;
+    background:rgba(0,0,0,0.75);align-items:center;justify-content:center;"
+    class="inact-overlay">
+    <div style="
+        background:var(--color-black-light);border:1.5px solid rgba(212,175,55,0.35);
+        border-radius:16px;padding:36px 32px;max-width:380px;width:90%;text-align:center;
+        box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+        <div style="
+            width:56px;height:56px;border-radius:50%;
+            background:rgba(212,175,55,0.15);margin:0 auto 20px;
+            display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-clock" style="color:var(--color-gold);font-size:24px;"></i>
+        </div>
+        <h3 style="color:var(--color-white);font-size:17px;margin:0 0 10px;">Sesión por expirar</h3>
+        <p style="color:var(--color-gray);font-size:13px;margin:0 0 6px;">
+            Tu sesión cerrará automáticamente en:
+        </p>
+        <p style="color:var(--color-gold);font-size:26px;font-weight:700;margin:8px 0 24px;"
+           id="inactCountdown">5:00 min</p>
+        <div style="display:flex;gap:10px;justify-content:center;">
+            <button onclick="keepSession()" style="
+                background:var(--color-gold);color:var(--color-black);
+                border:none;border-radius:8px;padding:11px 24px;
+                font-weight:700;font-size:13px;cursor:pointer;">
+                <i class="fas fa-check"></i> Seguir en sesión
+            </button>
+            <button onclick="doLogout(true)" style="
+                background:none;border:1.5px solid rgba(196,30,58,0.4);
+                color:var(--color-red-light);border-radius:8px;
+                padding:11px 20px;font-size:13px;cursor:pointer;">
+                Cerrar sesión
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Chat Widget (Asistente IA) ===== -->
+<div id="chatWidget" class="chat-widget">
+    <div id="chatPanel" class="chat-panel" hidden>
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar-icon"><i class="fas fa-robot"></i></div>
+                <div>
+                    <p class="chat-hdr-title">Asistente La Milagrosa</p>
+                    <p class="chat-hdr-sub">Pregunta sobre el negocio</p>
+                </div>
+            </div>
+            <button class="chat-close-btn" onclick="toggleChat()" aria-label="Cerrar chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+            <div class="chat-msg chat-msg-bot">
+                <div class="chat-msg-icon"><i class="fas fa-robot"></i></div>
+                <div class="chat-msg-bubble">¡Hola! Soy el asistente de La Milagrosa. Puedo responder preguntas sobre productos, inventario, ventas, pedidos, personal y más. ¿En qué te ayudo?</div>
+            </div>
+        </div>
+        <form class="chat-input-wrap" onsubmit="return false;">
+            <input type="text" id="chatInput" class="chat-input"
+                placeholder="Escribe tu pregunta…"
+                onkeydown="if(event.key==='Enter'&&!event.shiftKey){sendChatMessage();event.preventDefault();}">
+            <button type="button" class="chat-send-btn" onclick="sendChatMessage()" aria-label="Enviar">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+    <button class="chat-fab" onclick="toggleChat()" id="chatFab" title="Asistente IA">
+        <i class="fas fa-robot" id="chatFabIcon"></i>
+    </button>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
