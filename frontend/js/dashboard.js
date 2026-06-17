@@ -251,9 +251,13 @@ async function checkAuth() {
         currentUser = data.usuario;
         document.getElementById('userName').textContent = data.usuario.nombre;
         applySidebarRol(data.usuario.rol, data.usuario.nombre);
-        // Show admin-only nav items
+        // Show admin-only nav items (administrador + superadmin)
         document.querySelectorAll('.admin-only').forEach(el => {
             el.style.display = isAdmin() ? '' : 'none';
+        });
+        // Show cajero-only nav items (administrador, superadmin y cajero)
+        document.querySelectorAll('.cajero-only').forEach(el => {
+            el.style.display = (isAdmin() || currentUser?.rol === 'cajero') ? '' : 'none';
         });
         // Load photo for sidebar avatar in background
         fetch(`/api/usuarios/${data.usuario.id}`)

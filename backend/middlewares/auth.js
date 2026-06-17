@@ -1,3 +1,28 @@
+/**
+ * Tabla de permisos por módulo (basada en routes/*.js, junio 2026).
+ * superadmin bypassa requireRole en todos los módulos (acceso total implícito).
+ *
+ * Módulo           | Lectura                                    | Escritura
+ * -----------------|--------------------------------------------|------------------------------------------
+ * auth             | público (sin sesión)                       | público (sin sesión)
+ * dashboard        | todos los autenticados                     | —
+ * usuarios         | administrador                              | administrador (CRUD); propio perfil/password: cualquier autenticado (requireRoleOrSelf)
+ * empleados        | administrador                              | administrador
+ * clientes         | todos los autenticados                     | todos los autenticados
+ * proveedores      | todos los autenticados                     | administrador
+ * productos        | todos los autenticados                     | administrador
+ * inventario       | todos los autenticados                     | administrador, armador, carnes, papas (entradas/salidas)
+ * materias primas  | todos los autenticados                     | administrador (stock mínimo)
+ * pedidos          | todos los autenticados                     | crear/editar/ítems: administrador, cajero, mesero; eliminar: administrador, cajero; estado/cancelar: todos los autenticados
+ * cocina           | todos los autenticados                     | todos los autenticados (marcar ítems)
+ * mesas            | todos los autenticados                     | administrador, mesero, cajero
+ * ventas           | administrador, cajero                      | administrador, cajero; eliminar: administrador
+ * facturación      | administrador, cajero                      | administrador, cajero
+ * estadísticas     | administrador, cajero                      | —
+ * auditoría        | administrador (general); propio: cualquier autenticado (requireRoleOrSelf) | —
+ * chatbot          | sin restricción (no requiere sesión)       | sin restricción
+ */
+
 // Verifica que el usuario tenga sesión activa y no esté bloqueado
 const authMiddleware = (req, res, next) => {
     if (!req.session || !req.session.userId) {
